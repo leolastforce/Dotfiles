@@ -19,13 +19,11 @@ I have not included most app specific configs which is what makes the rice pop o
 
 # Cool images of the rice
 <p align="center">
-  <a href="https://github.com/leolastforce/chalice">
     <img alt="an image" src="./ReferenceImages/1.png" width="500">
     <img alt="an image" src="./ReferenceImages/2.png" width="500">
     <img alt="an image" src="./ReferenceImages/3.png" width="500">
     <img alt="an image" src="./ReferenceImages/4.png" width="500">
-    <img alt="an image" src="./ReferenceImages/you_know_what?_6..png" width="500">
-  </a>
+    <img alt="an image" src="./ReferenceImages/6.png" width="500">
 </p>
 
 ## Licence
