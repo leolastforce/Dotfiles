@@ -1,0 +1,1 @@
+-- Add custom window rules here.
