@@ -24,7 +24,7 @@ I have not included most app specific configs which is what makes the rice pop o
     <img alt="an image" src="./ReferenceImages/2.png" width="500">
     <img alt="an image" src="./ReferenceImages/3.png" width="500">
     <img alt="an image" src="./ReferenceImages/4.png" width="500">
-    <img alt="an image" src="./ReferenceImages/you_know_what?_6g.png" width="500">
+    <img alt="an image" src="./ReferenceImages/you_know_what?_6..png" width="500">
   </a>
 </p>
 
