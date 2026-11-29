@@ -1,70 +1,32 @@
-# Dotfiles
+!!!!Hello again person!!!!
 
-Reference copies of my Arch + Hyprland setup. **Not an installer** — nothing here
-runs on its own, nothing symlinks or overwrites anything. Read it, copy what you
-want, ignore the rest.
+This is my repo just to keep track of configs for my arch ricing journey
 
-```
-config/                 mirrors ~/.config
-├── hypr/               Hyprland 0.57.2, Lua config backend
-│   ├── hyprland/       framework: env, execs, general, rules, colors, keybinds
-│   ├── custom/         my overrides — this is where actual edits happen
-│   ├── hypridle.conf   idle ladder: dim → lock → panels off → suspend
-│   ├── hyprlock/       lock theme colours
-│   └── scripts/        panel-power, backlight, session-wake, suspend-if-battery
-├── quickshell/ii/      Quickshell shell (end-4/dots-hyprland base)
-│   └── modules/ii/bar/convex/   ← my work, see "Convex bar" below
-├── illogical-impulse/  shell user config (config.json)
-├── matugen/            colour pipeline: templates + config.toml
-├── kitty/ fuzzel/      terminal + launcher
-wallpapers/             the 51 wallpapers these colours were generated from
-```
+It uses end-4/hyprdots's work as a base so consider it as a fork, then, it uses the miniflair bar and merges a lot of the end-4 widgets and features, not much is original and if it is it's probably AI, I did not want to bother learning QML sorry.
 
-Hardware this is tuned for, because most of the weird lines only make sense in
-that context: Lenovo LOQ 15IRX11, Intel i5 (UHD 770 = i915 = primary render GPU)
-+ RTX 5050 Max-Q (nvidia, drives the external HDMI monitor), two 1920x1080@144
-outputs, Arch, Hyprland 0.57.2 with the Lua config build.
+https://www.reddit.com/r/QuickShell/comments/1xwj0ag/hyprland_minflair_230_convexisland_styles_with/ - This is the miniflair / bar / whatever source, here is the repo for direct access: https://github.com/t4lentles5/minflair
 
-## Convex bar
+and here is end-4's repo: https://github.com/end-4/dots-hyprland
 
-`config/quickshell/ii/modules/ii/bar/convex/` is mine, not upstream:
+Theres lots of stuff I probably forgot to include so if you for whatever reason do want this just reconstruct it OR contact me whenever
 
-- `ConvexShape.qml` — the notched bar silhouette (three bulges joined by a 4px
-  bezel line). Geometry ported from [minflair](https://github.com/t4lentles5/minflair).
-- `ConvexFrame.qml` — desktop bezel (outer rect minus rounded inner rect).
-  Also ported from minflair. Currently disabled: `ConvexBar.qml` has
-  `frameEnabled: false`.
-- `ConvexBar.qml` — the layer-shell host: one full-screen surface per monitor,
-  input mask limited to the bar strip so the workspace stays clickable.
-- `ConvexBarStrip.qml` — the bar itself, with no window of its own. Used by both
-  the bar **and** the lock screen, because Hyprland locks with ext-session-lock
-  and the compositor hides every layer surface while locked.
-- `ConvexButton.qml`, `ConvexPopup.qml`, `ConvexClockPopup.qml`,
-  `ConvexWeatherPopup.qml` — chips, hover popups, calendar.
+# Style
+A lot of end-4's widgets, removed the AI panel, unified a lot of widgets into one panel (the side one (Super + N)), made basically all of it completely black (the accent color off of the wallpaper remains), and removed / added decos like rounding
 
-Bar-only modules are gated with `visible: !root.locked` so they don't get
-mirrored onto the lock screen.
+and yea if theres anything good from this repo its probably the lockscreen or the wallpapers
 
-## Notable custom bits in `custom/`
+I have not included most app specific configs which is what makes the rice pop off ngl this is basically all quickshell
 
-- `general.lua` — blur at 2 passes instead of 3 (UHD 770 can't afford 3 at
-  1080p144), shadow range 20, `no_hardware_cursors = 1`, VRR off, tearing off,
-  direct scanout off. Each entry has a comment saying why, usually after
-  measuring it.
-- `hypridle.conf` — dim at 2.5 min, lock at 5, panels off at 5.5 (via `wlopm`,
-  because Hyprland's own DPMS dispatcher is a no-op on this build), suspend on
-  battery at 10, suspend regardless at 30.
-- `scripts/` — single-owner backlight handling, resume recovery, and the freeze
-  debugging tools (`freeze-watch.sh`, `freeze-snapshot.sh`, `drm-watch.sh`).
-
-## Known issue
-
-Sub-second picture stalls on the nvidia-driven output (audio keeps playing,
-input keeps working). Evidence points at KMS page flips not completing —
-`drm: Cannot commit when a page-flip is awaiting` bursts in the Hyprland log.
-Ruled out: VA-API, browser video pipeline, cursor blits, GPU hangs. Open leads:
-`nvidia_drm.fbdev=0`, `AQ_DRM_DEVICES` with the dGPU as primary, or testing with
-the external monitor disconnected. Full notes in `hypr/scripts/` tooling.
+# Cool images of the rice
+<p align="center">
+  <a href="https://github.com/leolastforce/chalice">
+    <img alt="an image" src="./ReferenceImages/1.png" width="500">
+    <img alt="an image" src="./ReferenceImages/2.png" width="500">
+    <img alt="an image" src="./ReferenceImages/3.png" width="500">
+    <img alt="an image" src="./ReferenceImages/4.png" width="500">
+    <img alt="an image" src="./ReferenceImages/you_know_what?_6g.png" width="500">
+  </a>
+</p>
 
 ## Licence
 
