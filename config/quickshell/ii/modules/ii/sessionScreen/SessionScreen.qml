@@ -123,7 +123,7 @@ Scope {
                     SessionActionButton {
                         id: sessionSleep
                         buttonIcon: "dark_mode"
-                        buttonText: Translation.tr("Sleep")
+                        buttonText: Translation.tr("Suspend")
                         onClicked: {
                             Session.suspend();
                             sessionRoot.hide();
