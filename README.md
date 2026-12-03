@@ -33,3 +33,7 @@ GPL-3.0. The shell configuration is derived from
 convex bar geometry from [minflair](https://github.com/t4lentles5/minflair)
 (GPL-3.0). Both are GPL-3.0, so this is too. Files I wrote or modified carry an
 SPDX header where it matters.
+
+# Other
+Planning on adding app specific configs;
+- Zed
