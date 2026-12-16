@@ -212,6 +212,8 @@ Singleton {
                 }
                 property string wallpaperPath: ""
                 property string thumbnailPath: ""
+                property var wallpaperPathByMonitor: ({}) // Monitor name -> wallpaper path. Falls back to wallpaperPath
+                property var thumbnailPathByMonitor: ({}) // Monitor name -> video thumbnail path. Falls back to thumbnailPath
                 property bool hideWhenFullscreen: true
                 property JsonObject parallax: JsonObject {
                     property bool vertical: false

@@ -37,9 +37,14 @@ Variants {
         }
         color: "transparent"
 
+        readonly property string monitorName: modelData?.name ?? ""
+        readonly property string wallpaperPath: {
+            const byMonitor = Config.options.background.wallpaperPathByMonitor ?? {};
+            return (panelRoot.monitorName && byMonitor[panelRoot.monitorName]) || Config.options.background.wallpaperPath;
+        }
         StyledImage {
             anchors.fill: parent
-            source: Config.options.background.wallpaperPath
+            source: panelRoot.wallpaperPath
             fillMode: Image.PreserveAspectCrop
         }
     }

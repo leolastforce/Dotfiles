@@ -15,6 +15,7 @@ AbstractWidget {
     required property int scaledScreenWidth
     required property int scaledScreenHeight
     required property real wallpaperScale
+    property string monitorName: ""
     property bool visibleWhenLocked: false
     property var configEntry: Config.options.background.widgets[configEntryName]
     property string placementStrategy: configEntry.placementStrategy
@@ -49,8 +50,19 @@ AbstractWidget {
         return onNormalBackground ? Appearance.colors.colOnLayer0 : adaptiveColor;
     }
 
-    property bool wallpaperIsVideo: Config.options.background.wallpaperPath.endsWith(".mp4") || Config.options.background.wallpaperPath.endsWith(".webm") || Config.options.background.wallpaperPath.endsWith(".mkv") || Config.options.background.wallpaperPath.endsWith(".avi") || Config.options.background.wallpaperPath.endsWith(".mov")
-    property string wallpaperPath: wallpaperIsVideo ? Config.options.background.thumbnailPath : Config.options.background.wallpaperPath
+    property string wallpaperPathRaw: {
+        const byMonitor = Config.options.background.wallpaperPathByMonitor ?? {};
+        return (root.monitorName && byMonitor[root.monitorName]) || Config.options.background.wallpaperPath;
+    }
+    property bool wallpaperIsVideo: {
+        const path = (wallpaperPathRaw ?? "").toLowerCase();
+        return path.endsWith(".mp4") || path.endsWith(".webm") || path.endsWith(".mkv") || path.endsWith(".avi") || path.endsWith(".mov");
+    }
+    property string wallpaperPath: {
+        if (!wallpaperIsVideo) return wallpaperPathRaw;
+        const thumbsByMonitor = Config.options.background.thumbnailPathByMonitor ?? {};
+        return (root.monitorName && thumbsByMonitor[root.monitorName]) || Config.options.background.thumbnailPath;
+    }
     
     onWallpaperPathChanged: refreshPlacementIfNeeded()
     onPlacementStrategyChanged: refreshPlacementIfNeeded()

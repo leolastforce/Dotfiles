@@ -15,7 +15,13 @@ MouseArea {
     property int columns: 4
     property real previewCellAspectRatio: 4 / 3
     property bool useDarkMode: Appearance.m3colors.darkmode
-
+    property string monitorName: ""
+    property bool applyToAllScreens: false
+    readonly property string targetMonitorName: root.applyToAllScreens ? "" : root.monitorName
+    readonly property string currentWallpaperPath: {
+        const byMonitor = Config.options.background.wallpaperPathByMonitor ?? {};
+        return (root.monitorName && byMonitor[root.monitorName]) || Config.options.background.wallpaperPath;
+    }
     function updateThumbnails() {
         const totalImageMargin = (Appearance.sizes.wallpaperSelectorItemMargins + Appearance.sizes.wallpaperSelectorItemPadding) * 2;
         const thumbnailSizeName = Images.thumbnailSizeNameForDimensions(grid.cellWidth - totalImageMargin, grid.cellHeight - totalImageMargin);
@@ -42,7 +48,7 @@ MouseArea {
 
     function selectWallpaperPath(filePath) {
         if (filePath && filePath.length > 0) {
-            Wallpapers.select(filePath, root.useDarkMode);
+            Wallpapers.select(filePath, root.useDarkMode, root.targetMonitorName);
             filterField.text = "";
         }
     }
@@ -321,8 +327,8 @@ MouseArea {
                             fileModelData: modelData
                             width: grid.cellWidth
                             height: grid.cellHeight
-                            colBackground: (index === grid?.currentIndex || containsMouse) ? Appearance.colors.colPrimary : (fileModelData.filePath === Config.options.background.wallpaperPath) ? Appearance.colors.colSecondaryContainer : ColorUtils.transparentize(Appearance.colors.colPrimaryContainer)
-                            colText: (index === grid.currentIndex || containsMouse) ? Appearance.colors.colOnPrimary : (fileModelData.filePath === Config.options.background.wallpaperPath) ? Appearance.colors.colOnSecondaryContainer : Appearance.colors.colOnLayer0
+                            colBackground: (index === grid?.currentIndex || containsMouse) ? Appearance.colors.colPrimary : (fileModelData.filePath === root.currentWallpaperPath) ? Appearance.colors.colSecondaryContainer : ColorUtils.transparentize(Appearance.colors.colPrimaryContainer)
+                            colText: (index === grid.currentIndex || containsMouse) ? Appearance.colors.colOnPrimary : (fileModelData.filePath === root.currentWallpaperPath) ? Appearance.colors.colOnSecondaryContainer : Appearance.colors.colOnLayer0
 
                             onEntered: {
                                 grid.currentIndex = index;
@@ -356,11 +362,11 @@ MouseArea {
                             IconToolbarButton {
                                 implicitWidth: height
                                 onClicked: {
-                                    Wallpapers.openFallbackPicker(root.useDarkMode);
+                                    Wallpapers.openFallbackPicker(root.useDarkMode, root.targetMonitorName);
                                     GlobalStates.wallpaperSelectorOpen = false;
                                 }
                                 altAction: () => {
-                                    Wallpapers.openFallbackPicker(root.useDarkMode);
+                                    Wallpapers.openFallbackPicker(root.useDarkMode, root.targetMonitorName);
                                     GlobalStates.wallpaperSelectorOpen = false;
                                     Config.options.wallpaperSelector.useSystemFileDialog = true;
                                 }
@@ -373,11 +379,23 @@ MouseArea {
                             IconToolbarButton {
                                 implicitWidth: height
                                 onClicked: {
-                                    Wallpapers.randomFromCurrentFolder();
+                                    Wallpapers.randomFromCurrentFolder(root.useDarkMode, root.targetMonitorName);
                                 }
                                 text: "ifl"
                                 StyledToolTip {
                                     text: Translation.tr("Pick random from this folder")
+                                }
+                            }
+
+                            IconToolbarButton {
+                                implicitWidth: height
+                                toggled: root.applyToAllScreens
+                                onClicked: root.applyToAllScreens = !root.applyToAllScreens
+                                text: root.applyToAllScreens ? "select_all" : "desktop_windows"
+                                StyledToolTip {
+                                    text: root.applyToAllScreens
+                                        ? Translation.tr("Applying to all screens\nClick to apply only to this screen")
+                                        : Translation.tr("Applying to this screen only (%1)\nClick to apply to all screens").arg(root.monitorName || Translation.tr("current screen"))
                                 }
                             }
 

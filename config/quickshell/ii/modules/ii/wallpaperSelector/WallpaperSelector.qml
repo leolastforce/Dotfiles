@@ -55,6 +55,7 @@ Scope {
 
             WallpaperSelectorContent {
                 id: content
+                monitorName: panelWindow.monitor?.name ?? Hyprland.focusedMonitor?.name ?? panelWindow.screen?.name ?? ""
                 anchors {
                     fill: parent
                 }
@@ -64,7 +65,7 @@ Scope {
 
     function toggleWallpaperSelector() {
         if (Config.options.wallpaperSelector.useSystemFileDialog) {
-            Wallpapers.openFallbackPicker(Appearance.m3colors.darkmode);
+            Wallpapers.openFallbackPicker(Appearance.m3colors.darkmode, Hyprland.focusedMonitor?.name ?? "");
             return;
         }
         GlobalStates.wallpaperSelectorOpen = !GlobalStates.wallpaperSelectorOpen
