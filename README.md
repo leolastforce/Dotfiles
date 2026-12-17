@@ -18,13 +18,11 @@ and yea if theres anything good from this repo its probably the lockscreen or th
 I have not included most app specific configs which is what makes the rice pop off ngl this is basically all quickshell
 
 # Cool images of the rice
-<p align="center">
-    <img alt="an image" src="./ReferenceImages/1.png" width="500">
-    <img alt="an image" src="./ReferenceImages/2.png" width="500">
-    <img alt="an image" src="./ReferenceImages/3.png" width="500">
-    <img alt="an image" src="./ReferenceImages/4.png" width="500">
-    <img alt="an image" src="./ReferenceImages/6.png" width="500">
-</p>
+| | |
+|:---:|:---:|
+| <img alt="an image" src="./ReferenceImages/1.png" width="500"> | <img alt="an image" src="./ReferenceImages/2.png" width="500"> |
+| <img alt="an image" src="./ReferenceImages/3.png" width="500"> | <img alt="an image" src="./ReferenceImages/4.png" width="500"> |
+| <img alt="an image" src="./ReferenceImages/6.png" width="500"> | |
 
 ## Licence
 
